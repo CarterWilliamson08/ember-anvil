@@ -40,13 +40,16 @@ export function Smithy({
     setHitting(true)
     if (heavy && !reduced) {
       setRecoil(true)
-      setSparks(
-        Array.from({ length: 14 }, (_, index) => ({
-          id: gen * 20 + index,
-          dx: (Math.random() - 0.42) * 110,
-          dy: -18 - Math.random() * 78,
-        })),
-      )
+      window.setTimeout(() => {
+        if (generation.current !== gen) return
+        setSparks(
+          Array.from({ length: 14 }, (_, index) => ({
+            id: gen * 20 + index,
+            dx: (Math.random() - 0.42) * 110,
+            dy: -18 - Math.random() * 78,
+          })),
+        )
+      }, 240)
     } else if (!reduced) {
       setSparks(
         Array.from({ length: 5 }, (_, index) => ({
@@ -56,13 +59,16 @@ export function Smithy({
         })),
       )
     }
-    const hold = heavy ? 520 : 280
+    const hold = heavy ? 560 : 280
     window.setTimeout(() => {
       if (generation.current !== gen) return
       setHitting(false)
       setRecoil(false)
-      setSparks([])
     }, hold)
+    window.setTimeout(() => {
+      if (generation.current !== gen) return
+      setSparks([])
+    }, heavy ? 980 : 280)
   }
 
   const hammerClass = [
@@ -229,11 +235,8 @@ export function Smithy({
           <rect x="158" y="428" width="28" height="4" fill="#8a5a42" opacity="0.45" />
         </g>
 
-        <g
-          className={`piece piece-${stage}${hitting && heavy ? ' struck' : ''}`}
-          style={pieceStyle}
-        >
-          <g transform="translate(0 0)">
+        <g className={`piece piece-${stage}`} style={pieceStyle}>
+          <g className={hitting && heavy ? 'piece-impact' : undefined}>
             <PieceShape id={state.commissionId} />
           </g>
         </g>
@@ -289,7 +292,7 @@ export function VillagerCard({
   return (
     <button
       type="button"
-      className={`villager-card absolute bottom-3 left-3 z-10 flex min-h-12 max-w-[190px] items-center gap-2 rounded-2xl px-2.5 py-2 text-left shadow-lg ${shake ? 'shake' : ''}`}
+      className={`villager-card absolute top-3 left-3 z-10 flex min-h-12 max-w-[200px] items-center gap-2 rounded-2xl px-2.5 py-2 text-left shadow-lg ${shake ? 'shake' : ''}`}
       onClick={onServe}
     >
       <span className="villager-figure" aria-hidden="true">

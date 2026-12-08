@@ -8,13 +8,15 @@ Progress stays in this browser. Dawn, midday, and dusk follow the clock on your 
 
 ## Releases
 
-Latest: **v0.2.0-beta.1** — [Smithy graphics overhaul](releases/v0.2.0-beta.1.md) · [Play the game](https://ember-anvil.apps.grok.bot)
+Latest: **v0.2.0-beta.2** — [Hammer and piece travel fixes](releases/v0.2.0-beta.2.md) · [Play the game](https://ember-anvil.apps.grok.bot)
 
 Newest first. Adding a release with `node scripts/bump-release.mjs "Title" "Summary"` bumps the beta number, writes the notes file, and refreshes this list.
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| [v0.2.0-beta.2](releases/v0.2.0-beta.2.md) | 2026-12-08 | Hammer and piece travel fixes |
 | [v0.2.0-beta.1](releases/v0.2.0-beta.1.md) | 2026-12-08 | Smithy graphics overhaul |
+
 
 ## Updates
 
