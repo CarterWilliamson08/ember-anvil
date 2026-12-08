@@ -8,12 +8,13 @@ Progress stays in this browser. Dawn, midday, and dusk follow the clock on your 
 
 ## Releases
 
-Latest: **v0.2.0-beta.2** — [Hammer and piece travel fixes](releases/v0.2.0-beta.2.md) · [Play the game](https://ember-anvil.apps.grok.bot)
+Latest: **v0.2.0-beta.3** — [Player smith and hired hands](releases/v0.2.0-beta.3.md) · [Play the game](https://ember-anvil.apps.grok.bot)
 
 Newest first. Adding a release with `node scripts/bump-release.mjs "Title" "Summary"` bumps the beta number, writes the notes file, and refreshes this list.
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| [v0.2.0-beta.3](releases/v0.2.0-beta.3.md) | 2026-12-08 | Player smith and hired hands |
 | [v0.2.0-beta.2](releases/v0.2.0-beta.2.md) | 2026-12-08 | Hammer and piece travel fixes |
 | [v0.2.0-beta.1](releases/v0.2.0-beta.1.md) | 2026-12-08 | Smithy graphics overhaul |
 
@@ -21,6 +22,12 @@ Newest first. Adding a release with `node scripts/bump-release.mjs "Title" "Summ
 ## Updates
 
 Newest first. Each note is also saved on its own so older ones stay put.
+
+### December 8, 2026 — Player smith and hired hands
+
+Your blacksmith walks between stations, and hired hands appear at the forge, anvil, barrel, whetstone, and shop front. Ship note: [v0.2.0-beta.3](releases/v0.2.0-beta.3.md).
+
+Full note: [updates/2026-12-08-crew-characters.md](updates/2026-12-08-crew-characters.md)
 
 ### December 8, 2026 — Graphics overhaul
 

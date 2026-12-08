@@ -411,6 +411,101 @@
   animation: deny-shake 400ms ease-in-out;
 }
 
+.crew-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.crew-sprite {
+  position: absolute;
+  width: 78px;
+  height: 104px;
+  filter: drop-shadow(0 5px 3px rgb(0 0 0 / 32%));
+  transform-origin: center bottom;
+}
+
+.crew-player {
+  width: 88px;
+  height: 118px;
+}
+
+.crew-worker {
+  width: 72px;
+  height: 96px;
+  opacity: 0.96;
+}
+
+.crew-apprentice {
+  width: 68px;
+  height: 90px;
+}
+
+.crew-sprite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.crew-face-right .crew-sprite-img {
+  transform: scaleX(-1);
+}
+
+.crew-face-left .crew-sprite-img {
+  transform: scaleX(1);
+}
+
+.crew-working {
+  animation: crew-bob 0.55s ease-in-out infinite;
+}
+
+.crew-walking {
+  animation: crew-step 0.28s ease-in-out infinite;
+}
+
+.crew-level {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  min-width: 1.1rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: #241812;
+  color: #f6edd9;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.forge-phone[data-motion='reduced'] .crew-working,
+.forge-phone[data-motion='reduced'] .crew-walking {
+  animation: none;
+}
+
+@keyframes crew-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes crew-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
 .villager-sprite {
   position: absolute;
   bottom: 4%;

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { CrewSprites } from '@/components/CrewSprites'
 import { PieceShape } from '@/components/PieceShape'
 import {
   STAGE_LABEL,
@@ -86,6 +87,7 @@ export function Smithy({
   }
 
   return (
+    <div className="relative h-full w-full">
     <button
       type="button"
       className={`anvil-hit relative block h-full w-full cursor-pointer border-0 bg-transparent p-0${hitting && heavy ? ' anvil-shake' : ''}`}
@@ -272,6 +274,8 @@ export function Smithy({
         />
       ))}
     </button>
+    <CrewSprites state={state} reduced={reduced} working={hitting} />
+    </div>
   )
 }
 

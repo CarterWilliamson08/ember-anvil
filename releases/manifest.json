@@ -1,7 +1,14 @@
 {
-  "latest": "0.2.0-beta.2",
+  "latest": "0.2.0-beta.3",
   "gameUrl": "https://ember-anvil.apps.grok.bot",
   "releases": [
+    {
+      "version": "0.2.0-beta.3",
+      "tag": "v0.2.0-beta.3",
+      "date": "2026-12-08",
+      "title": "Player smith and hired hands",
+      "notes": "releases/v0.2.0-beta.3.md"
+    },
     {
       "version": "0.2.0-beta.2",
       "tag": "v0.2.0-beta.2",
