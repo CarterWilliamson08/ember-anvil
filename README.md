@@ -1,14 +1,30 @@
 # Ember & Anvil
 
-A cozy medieval blacksmith idle game. Strike the piece on the anvil through heat, hammer, quench, and hone. Hire forge hands until the smithy works on its own, and fill villagers' commissions from the rack.
+A cozy medieval blacksmith idle game. Strike the piece through heat, hammer, quench, and hone. Hire forge hands until the smithy works on its own, and fill villagers' commissions from the rack.
 
 Play the game: https://ember-anvil.apps.grok.bot
 
 Progress stays in this browser. Dawn, midday, and dusk follow the clock on your device.
 
+## Releases
+
+Latest: **v0.2.0-beta.1** — [Smithy graphics overhaul](releases/v0.2.0-beta.1.md) · [Play the game](https://ember-anvil.apps.grok.bot)
+
+Newest first. Adding a release with `node scripts/bump-release.mjs "Title" "Summary"` bumps the beta number, writes the notes file, and refreshes this list.
+
+| Version | Date | Summary |
+| --- | --- | --- |
+| [v0.2.0-beta.1](releases/v0.2.0-beta.1.md) | 2026-12-08 | Smithy graphics overhaul |
+
 ## Updates
 
 Newest first. Each note is also saved on its own so older ones stay put.
+
+### December 8, 2026 — Graphics overhaul
+
+Villagers walk up to the shop, the workpiece moves between forge stations, and the hammer hits with more weight. Ship note: [v0.2.0-beta.1](releases/v0.2.0-beta.1.md).
+
+Full note: [updates/2026-12-08-graphics-overhaul.md](updates/2026-12-08-graphics-overhaul.md)
 
 ### December 8, 2026 — First forge
 
@@ -29,3 +45,14 @@ Then open the address Vite prints. On a phone, add the page to your home screen 
 npm test
 npm run build
 ```
+
+## Ship a beta release
+
+```bash
+npm run release:bump -- "Title" "Summary of what changed"
+git add -A && git commit -m "Release vX.Y.Z-beta.N"
+git push github HEAD:main
+gh release create vX.Y.Z-beta.N --title "vX.Y.Z-beta.N — Title" --notes-file releases/vX.Y.Z-beta.N.md --prerelease
+```
+
+The bump script increments the beta number, updates `package.json`, `releases/manifest.json`, and the Releases table above.

@@ -1,0 +1,13 @@
+{
+  "latest": "0.2.0-beta.1",
+  "gameUrl": "https://ember-anvil.apps.grok.bot",
+  "releases": [
+    {
+      "version": "0.2.0-beta.1",
+      "tag": "v0.2.0-beta.1",
+      "date": "2026-12-08",
+      "title": "Smithy graphics overhaul",
+      "notes": "releases/v0.2.0-beta.1.md"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { Settings } from 'lucide-react'
 import { forgeAudio } from '@/audio/synth'
 import { AwayDialog, IntroDialog, SettingsDialog } from '@/components/ForgeDialogs'
 import { Smithy, VillagerCard } from '@/components/Smithy'
+import { VillagerSprite } from '@/components/VillagerSprite'
 import { UpgradeSheet } from '@/components/UpgradeSheet'
 import { Button } from '@/components/ui/button'
 import { STAGE_LABEL, STAGES, commissionById } from '@/game/data'
@@ -111,6 +112,14 @@ export default function App() {
 
         <div className="relative min-h-0 flex-1">
           <Smithy state={state} reduced={reduced} onStrike={forge.strike} />
+          {forge.villager && (
+            <VillagerSprite
+              id={forge.villager.id}
+              phase={forge.villager.phase}
+              reduced={reduced}
+              carried={forge.villager.carried}
+            />
+          )}
           {forge.villager && (
             <VillagerCard
               villager={forge.villager}

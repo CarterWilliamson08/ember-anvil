@@ -60,16 +60,28 @@ export class ForgeAudio {
     if (!live) return
     const { ctx, master } = live
     const t = ctx.currentTime
+    // Low body thud — the weight of the head
     this.noiseBurst(ctx, master, t, {
-      duration: 0.16,
-      gain: 0.34,
-      type: 'bandpass',
-      frequency: note(1400, pitch),
-      q: 0.7,
+      duration: 0.28,
+      gain: 0.42,
+      type: 'lowpass',
+      frequency: 220,
+      q: 0.6,
+      endFrequency: 90,
     })
-    this.tone(ctx, master, t, note(520, pitch), 0.22, 0.1, 'triangle')
-    this.tone(ctx, master, t, note(880, pitch), 0.16, 0.05, 'sine')
-    this.tone(ctx, master, t, note(1320, pitch), 0.1, 0.025, 'sine')
+    // Bright impact crack
+    this.noiseBurst(ctx, master, t, {
+      duration: 0.14,
+      gain: 0.3,
+      type: 'bandpass',
+      frequency: note(1200, pitch),
+      q: 0.85,
+    })
+    // Longer ringing metal
+    this.tone(ctx, master, t, note(180, pitch), 0.38, 0.16, 'sine')
+    this.tone(ctx, master, t, note(420, pitch), 0.32, 0.11, 'triangle')
+    this.tone(ctx, master, t, note(760, pitch), 0.24, 0.05, 'sine')
+    this.tone(ctx, master, t + 0.02, note(1180, pitch), 0.18, 0.03, 'sine')
   }
 
   bellows(): void {

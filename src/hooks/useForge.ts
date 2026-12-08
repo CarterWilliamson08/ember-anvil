@@ -26,9 +26,19 @@ import {
 import { loadGame, saveGame } from '@/game/storage'
 import { villagerEveryMs, type Shift } from '@/game/time'
 
-export type Villager = { id: number; want: CommissionId }
+export type VillagerPhase = 'walkIn' | 'waiting' | 'walkOut'
+
+export type Villager = {
+  id: number
+  want: CommissionId
+  phase: VillagerPhase
+  /** Set when they leave with a filled order. */
+  carried: CommissionId | null
+}
 
 const FIRST_VISITOR_MS = 3500
+const WALK_IN_MS = 1200
+const WALK_OUT_MS = 900
 let corruptLatch = false
 
 function bootGame(): { state: GameState; away: AwayReport | null; corrupt: boolean } {
@@ -72,13 +82,22 @@ export function useForge(shift: Shift) {
   const lastAutoSound = useRef(0)
   const spawnTimer = useRef(0)
   const leaveTimer = useRef(0)
+  const walkTimer = useRef(0)
   const visitorSeq = useRef(0)
-  const dismissRef = useRef<() => void>(() => {})
+  const motionSnap = useRef(false)
+  const dismissRef = useRef<(carried?: CommissionId | null) => void>(() => {})
   const armSpawnRef = useRef<(delay: number) => void>(() => {})
 
   useEffect(() => {
     shiftRef.current = shift
   }, [shift])
+
+  useEffect(() => {
+    const system =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    motionSnap.current = state.motion === 'reduced' || (state.motion === 'system' && system)
+  }, [state.motion])
 
   const commit = (next: GameState) => {
     const note = unlockNotice(stateRef.current.lifetime, next.lifetime)
@@ -88,10 +107,46 @@ export function useForge(shift: Shift) {
   }
 
   useEffect(() => {
-    const dismissVillager = () => {
+    const clearGuest = () => {
       villagerRef.current = null
       setVillager(null)
       window.clearTimeout(leaveTimer.current)
+      window.clearTimeout(walkTimer.current)
+    }
+
+    const beginWait = (guest: Villager) => {
+      const waiting = { ...guest, phase: 'waiting' as const }
+      villagerRef.current = waiting
+      setVillager(waiting)
+      lastServe.current = Date.now()
+      window.clearTimeout(leaveTimer.current)
+      leaveTimer.current = window.setTimeout(() => {
+        if (villagerRef.current?.id !== guest.id) return
+        dismissRef.current(null)
+      }, VILLAGER_WAIT_MS)
+    }
+
+    const dismissVillager = (carried: CommissionId | null = null) => {
+      const guest = villagerRef.current
+      if (!guest) {
+        clearGuest()
+        return
+      }
+      window.clearTimeout(leaveTimer.current)
+      const leaving: Villager = {
+        ...guest,
+        phase: 'walkOut',
+        carried,
+      }
+      villagerRef.current = leaving
+      setVillager(leaving)
+      const outMs = motionSnap.current ? 0 : WALK_OUT_MS
+      window.clearTimeout(walkTimer.current)
+      walkTimer.current = window.setTimeout(() => {
+        if (villagerRef.current?.id !== guest.id) return
+        clearGuest()
+        armSpawnRef.current(villagerEveryMs(shiftRef.current))
+      }, outMs)
     }
     dismissRef.current = dismissVillager
 
@@ -99,23 +154,30 @@ export function useForge(shift: Shift) {
       window.clearTimeout(spawnTimer.current)
       spawnTimer.current = window.setTimeout(() => {
         if (villagerRef.current) return
-        const next = { id: visitorSeq.current + 1, want: pickWant(stateRef.current) }
+        const next: Villager = {
+          id: visitorSeq.current + 1,
+          want: pickWant(stateRef.current),
+          phase: motionSnap.current ? 'waiting' : 'walkIn',
+          carried: null,
+        }
         visitorSeq.current = next.id
         villagerRef.current = next
         setVillager(next)
-        lastServe.current = Date.now()
         forgeAudio.bell()
-        window.clearTimeout(leaveTimer.current)
-        leaveTimer.current = window.setTimeout(() => {
+        if (next.phase === 'waiting') {
+          beginWait(next)
+          return
+        }
+        window.clearTimeout(walkTimer.current)
+        walkTimer.current = window.setTimeout(() => {
           if (villagerRef.current?.id !== next.id) return
-          dismissVillager()
-          armSpawn(villagerEveryMs(shiftRef.current))
-        }, VILLAGER_WAIT_MS)
+          beginWait(next)
+        }, WALK_IN_MS)
       }, delay)
     }
     armSpawnRef.current = armSpawn
 
-    const workTimer = window.setInterval(() => {
+    const tickTimer = window.setInterval(() => {
       const current = stateRef.current
       const now = Date.now()
       const result = tick(current, 0.1, now)
@@ -139,7 +201,7 @@ export function useForge(shift: Shift) {
     const serveTimer = window.setInterval(() => {
       const guest = villagerRef.current
       const current = stateRef.current
-      if (!guest || current.levels.apprentice <= 0) return
+      if (!guest || guest.phase !== 'waiting' || current.levels.apprentice <= 0) return
       const every = serveEverySeconds(current.levels.apprentice) * 1000
       const now = Date.now()
       if (now - lastServe.current < every) return
@@ -150,10 +212,9 @@ export function useForge(shift: Shift) {
       stateRef.current = served.state
       setState(served.state)
       if (note) setNotice(note)
-      dismissVillager()
+      dismissVillager(guest.want)
       forgeAudio.villager()
       forgeAudio.coin()
-      armSpawn(villagerEveryMs(shiftRef.current))
     }, 300)
 
     armSpawn(FIRST_VISITOR_MS)
@@ -182,10 +243,11 @@ export function useForge(shift: Shift) {
     return () => {
       dismissRef.current = () => {}
       armSpawnRef.current = () => {}
-      window.clearInterval(workTimer)
+      window.clearInterval(tickTimer)
       window.clearInterval(serveTimer)
       window.clearTimeout(spawnTimer.current)
       window.clearTimeout(leaveTimer.current)
+      window.clearTimeout(walkTimer.current)
       document.removeEventListener('visibilitychange', onHide)
     }
   }, [])
@@ -214,17 +276,16 @@ export function useForge(shift: Shift) {
   const serve = (): boolean => {
     forgeAudio.unlock()
     const guest = villagerRef.current
-    if (!guest) return false
+    if (!guest || guest.phase !== 'waiting') return false
     const served = tryServe(stateRef.current, guest.want)
     if (served.tip <= 0) {
       forgeAudio.deny()
       return false
     }
     commit(served.state)
-    dismissRef.current()
+    dismissRef.current(guest.want)
     forgeAudio.villager()
     forgeAudio.coin()
-    armSpawnRef.current(villagerEveryMs(shiftRef.current))
     return true
   }
 

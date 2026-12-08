@@ -225,10 +225,6 @@
   fill: #f4ecd4;
 }
 
-.piece {
-  transform-box: view-box;
-}
-
 .piece-heat {
   color: #ff8c3a;
   filter: drop-shadow(0 0 8px #ff6a1a);
@@ -275,11 +271,34 @@
 }
 
 .hammer-hit {
-  animation: hammer-fall 280ms ease-in;
+  animation: hammer-heavy 520ms cubic-bezier(0.55, 0.05, 0.35, 1) both;
+}
+
+.hammer-tap {
+  animation: hammer-tap 260ms ease-out both;
 }
 
 .hammer-auto {
-  animation: hammer-fall 680ms ease-in infinite;
+  animation: hammer-heavy 980ms cubic-bezier(0.55, 0.05, 0.35, 1) infinite;
+}
+
+.anvil {
+  transform-box: view-box;
+  transform-origin: 176px 430px;
+}
+
+.anvil.recoil {
+  animation: anvil-recoil 280ms ease-out;
+}
+
+.anvil-shake {
+  animation: scene-shake 420ms ease-out;
+}
+
+.piece {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
 .bellows-idle {
@@ -373,6 +392,12 @@
   animation: spark-fly 480ms ease-out forwards;
 }
 
+.spark-heavy {
+  width: 7px;
+  height: 7px;
+  animation: spark-fly 720ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
 .villager-card {
   background: var(--cream);
   color: var(--ink);
@@ -384,6 +409,71 @@
   animation: deny-shake 400ms ease-in-out;
 }
 
+.villager-sprite {
+  position: absolute;
+  bottom: 4%;
+  left: 62%;
+  z-index: 6;
+  width: 86px;
+  height: 114px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 4px rgb(0 0 0 / 35%));
+}
+
+.villager-sprite-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  user-select: none;
+}
+
+.villager-walkIn {
+  animation: villager-approach 1.2s cubic-bezier(0.4, 0.05, 0.2, 1) both;
+}
+
+.villager-waiting {
+  left: 8%;
+  transform: none;
+}
+
+.villager-walkOut {
+  animation: villager-depart 0.9s cubic-bezier(0.45, 0.05, 0.55, 1) both;
+}
+
+.villager-reduced.villager-walkIn,
+.villager-reduced.villager-walkOut {
+  animation: none;
+  left: 8%;
+}
+
+.villager-carry {
+  position: absolute;
+  right: 4px;
+  top: 36%;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #d5dbe2;
+  box-shadow: 0 0 0 2px #3d261c;
+}
+
+.villager-carry[data-piece='horseshoe'] {
+  background: #c4a574;
+}
+
+.villager-carry[data-piece='kettle'] {
+  background: #8aa4ae;
+}
+
+.villager-carry[data-piece='lantern'] {
+  background: #e2b15a;
+}
+
+.villager-carry[data-piece='longsword'] {
+  background: #9aa4ae;
+}
+
 .forge-phone[data-motion="reduced"] .hammer,
 .forge-phone[data-motion="reduced"] .bellows,
 .forge-phone[data-motion="reduced"] .coals,
@@ -391,17 +481,91 @@
 .forge-phone[data-motion="reduced"] .ember,
 .forge-phone[data-motion="reduced"] .piece.struck,
 .forge-phone[data-motion="reduced"] .villager-card,
-.forge-phone[data-motion="reduced"] .spark {
+.forge-phone[data-motion="reduced"] .spark,
+.forge-phone[data-motion="reduced"] .anvil,
+.forge-phone[data-motion="reduced"] .anvil-shake {
   animation: none;
 }
 
-@keyframes hammer-fall {
+@keyframes hammer-heavy {
+  0% {
+    transform: rotate(-36deg);
+  }
+  18% {
+    transform: translate(8px, -18px) rotate(-58deg);
+  }
+  32% {
+    transform: translate(10px, -22px) rotate(-62deg);
+  }
+  48% {
+    transform: translate(-24px, 56px) rotate(16deg);
+  }
+  58% {
+    transform: translate(-22px, 50px) rotate(12deg);
+  }
+  100% {
+    transform: rotate(-36deg);
+  }
+}
+
+@keyframes hammer-tap {
   0%,
   100% {
     transform: rotate(-36deg);
   }
-  42% {
-    transform: translate(-22px, 52px) rotate(14deg);
+  45% {
+    transform: translate(-10px, 22px) rotate(-8deg);
+  }
+}
+
+@keyframes anvil-recoil {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes scene-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3px, 2px);
+  }
+  40% {
+    transform: translate(3px, -1px);
+  }
+  60% {
+    transform: translate(-2px, 1px);
+  }
+  80% {
+    transform: translate(1px, -1px);
+  }
+}
+
+@keyframes villager-approach {
+  from {
+    left: 108%;
+    transform: translateY(6px);
+  }
+  to {
+    left: 8%;
+    transform: translateY(0);
+  }
+}
+
+@keyframes villager-depart {
+  from {
+    left: 8%;
+    opacity: 1;
+  }
+  to {
+    left: -28%;
+    opacity: 0.85;
   }
 }
 
