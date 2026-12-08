@@ -1,0 +1,17 @@
+{
+  "name": "Ember & Anvil",
+  "short_name": "Ember & Anvil",
+  "description": "A cozy medieval smithy that keeps working while you are away.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120e12",
+  "theme_color": "#1b1428",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
